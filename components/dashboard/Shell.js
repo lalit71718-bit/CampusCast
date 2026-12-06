@@ -13,6 +13,7 @@ export default function Shell({ user, unread, children }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
+  const [postOpen, setPostOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
 
   const isAdmin = user.role === "admin" || user.role === "super_admin";
@@ -54,6 +55,17 @@ export default function Shell({ user, unread, children }) {
             <Search size={18} />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search notices, exams, deadlines…" aria-label="Search notices" />
           </form>
+          <div className="menu-wrap post-wrap">
+            <button className="btn post-cta" aria-haspopup="menu" aria-expanded={postOpen} onClick={() => setPostOpen((o) => !o)}>+ Post</button>
+            {postOpen && (
+              <div className="menu post-menu" role="menu" onMouseLeave={() => setPostOpen(false)}>
+                <Link href="/dashboard/found/new?kind=lost" role="menuitem" onClick={() => setPostOpen(false)}>I lost something</Link>
+                <Link href="/dashboard/found/new?kind=found" role="menuitem" onClick={() => setPostOpen(false)}>I found something</Link>
+                <Link href="/dashboard/xchange" role="menuitem" onClick={() => setPostOpen(false)}>Sell or give away an item</Link>
+                <Link href="/dashboard/connect" role="menuitem" onClick={() => setPostOpen(false)}>Find teammates</Link>
+              </div>
+            )}
+          </div>
           <NotificationBell userId={user.id} initialUnread={unread} />
           <Link href="/dashboard/profile" className="avatar sm" aria-label="Your profile">{(user.name || "?").slice(0, 1).toUpperCase()}</Link>
         </header>
